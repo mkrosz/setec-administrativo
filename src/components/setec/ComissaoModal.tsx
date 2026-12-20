@@ -138,6 +138,12 @@ export function ComissaoModal({ open, onOpenChange, membro, grupoPadrao, onSaved
                 placeholder="nome@exemplo.com"
                 className={pill}
               />
+              {/* No site público, o e-mail de professor vira canal oficial de contato */}
+              {grupo === "professor" && (
+                <p className="px-1 text-xs text-muted-foreground">
+                  O e-mail de professor aparece no site, em Privacidade, nos canais oficiais de contato.
+                </p>
+              )}
             </div>
 
             <div className={totalSemestres ? "grid gap-3 sm:grid-cols-2" : ""}>
