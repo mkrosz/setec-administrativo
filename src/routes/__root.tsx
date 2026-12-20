@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AppToaster } from "@/components/setec/AppToaster";
+import { PixelShaderBackground } from "@/components/setec/PixelShaderBackground";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const botaoPrimario =
@@ -20,22 +21,25 @@ const botaoSecundario =
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="max-w-md text-center">
-        <p className="font-display text-8xl font-black text-primary-glow">404</p>
-        <h1 className="mt-4 font-display text-2xl font-bold text-foreground">
-          Página não encontrada
+    <main className="relative isolate flex h-svh items-center justify-center overflow-hidden bg-[#0b0a10] px-6">
+      {/* Fundo de pixels, como no login e no 404 do site público */}
+      <PixelShaderBackground className="-z-10" />
+      <div className="text-center">
+        <h1 className="font-display font-black leading-none text-white">
+          <span className="block text-[clamp(8rem,44vw,22rem)] tracking-tight [text-shadow:0_10px_60px_rgba(155,92,246,0.45)]">
+            404
+          </span>
+          <span className="mt-2 block text-base font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-lg">
+            Página não encontrada
+          </span>
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          O endereço que você abriu não existe ou foi movido.
-        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/" className={botaoPrimario}>
             Voltar ao início
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

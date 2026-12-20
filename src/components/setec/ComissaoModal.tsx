@@ -141,7 +141,8 @@ export function ComissaoModal({ open, onOpenChange, membro, grupoPadrao, onSaved
               {/* No site público, o e-mail de professor vira canal oficial de contato */}
               {grupo === "professor" && (
                 <p className="px-1 text-xs text-muted-foreground">
-                  O e-mail de professor aparece no site, em Privacidade, nos canais oficiais de contato.
+                  O e-mail de professor aparece no site, em Privacidade, nos canais oficiais de
+                  contato.
                 </p>
               )}
             </div>

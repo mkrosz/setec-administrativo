@@ -12,6 +12,7 @@ import {
   ultimaEscolhaLembrar,
 } from "@/lib/lembrar";
 import { SetecLogo } from "@/components/setec/SetecLogo";
+import { PixelShaderBackground } from "@/components/setec/PixelShaderBackground";
 import { useForceDarkTheme } from "@/hooks/use-theme";
 import { solicitarAcesso } from "@/lib/access.functions";
 
@@ -131,8 +132,9 @@ function LoginPage() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[oklch(0.09_0.01_285)] px-4">
-      <div className="amethyst-glow pointer-events-none absolute left-1/2 top-1/2 h-275 w-275 -translate-x-1/2 -translate-y-1/2" />
-      <section className="relative w-full max-w-96.5 rounded-2xl bg-card p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
+      {/* Fundo de pixels (mesmo shader da Hero do site) e cartão em vidro fumê */}
+      <PixelShaderBackground />
+      <section className="glass-fume relative w-full max-w-96.5 rounded-2xl p-8 backdrop-blur-[40px] backdrop-brightness-90 backdrop-saturate-150">
         <div className="flex justify-center">
           <SetecLogo />
         </div>
